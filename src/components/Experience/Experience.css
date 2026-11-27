@@ -1,0 +1,32 @@
+.experience-card {
+  animation: experience-enter 500ms ease-out both;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(168 85 247 / 35%);
+  background-color: rgb(16 13 36 / 95%);
+}
+
+@keyframes experience-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-card {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,132 +1,108 @@
-import React, { useState } from "react";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { projects } from "../../constants";
 
-const Work = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+const Work = () => (
+  <section
+    id="work"
+    className="relative overflow-hidden px-6 py-20 font-sans sm:px-10 sm:py-24 lg:px-16"
+  >
+    <div className="pointer-events-none absolute -left-36 top-24 h-80 w-80 rounded-full bg-[#8245ec]/10 blur-[110px]" />
+    <div className="pointer-events-none absolute -right-36 bottom-0 h-80 w-80 rounded-full bg-blue-500/10 blur-[110px]" />
 
-  const handleOpenModal = (project) => {
-    setSelectedProject(project);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedProject(null);
-  };
-
-  return (
-    <section
-      id="work"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans relative"
-    >
-      {/* Section Title */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">PROJECTS</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          A showcase of the projects I have worked on, highlighting my skills
-          and experience in various technologies
+    <div className="relative mx-auto max-w-7xl">
+      <header className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#8245ec]/30 bg-[#8245ec]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#c5a9ff]">
+          Selected work
+        </span>
+        <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+          Projects &amp; <span className="text-[#a77af5]">Experiments</span>
+        </h2>
+        <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
+          A selection of products and tools I’ve built, from full-stack
+          platforms to focused developer utilities.
         </p>
-      </div>
+      </header>
 
-      {/* Projects Grid */}
-      <div className="grid gap-12 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <div
-            key={project.id}
-            onClick={() => handleOpenModal(project)}
-            className="border border-white bg-gray-900 backdrop-blur-md rounded-2xl shadow-2xl overflow-hidden cursor-pointer hover:shadow-purple-500/50 hover:-translate-y-2 transition-transform duration-300"
-          >
-            <div className="p-4">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-48 object-cover rounded-xl"
-              />
-            </div>
-            <div className="p-6">
-              <h3 className="text-2xl font-bold text-white mb-2">
-                {project.title}
-              </h3>
-              <p className="text-gray-500 mb-4 pt-4 line-clamp-3">
-                {project.description}
-              </p>
-              <div className="mb-4">
-                {project.tags.map((tag, index) => (
-                  <span
-                    key={index}
-                    className="inline-block bg-[#251f38] text-xs font-semibold text-purple-500 rounded-full px-2 py-1 mr-2 mb-2"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+        {projects.map((project, index) => {
+          const hasLiveLink =
+            project.webapp && !project.webapp.startsWith("chrome://");
 
-      {/* Modal Container */}
-      {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4">
-          <div className="bg-gray-900 rounded-xl shadow-2xl lg:w-full w-[90%] max-w-3xl overflow-hidden relative">
-            <div className="flex justify-end p-4">
-              <button
-                onClick={handleCloseModal}
-                className="text-white text-3xl font-bold hover:text-purple-500"
-              >
-                &times;
-              </button>
-            </div>
-
-            <div className="flex flex-col">
-              <div className="w-full flex justify-center bg-gray-900 px-4">
+          return (
+            <article
+              key={project.id}
+              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b0919]/80 shadow-[0_16px_45px_rgba(0,0,0,0.2)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-[#8245ec]/50 hover:shadow-[0_20px_55px_rgba(130,69,236,0.14)]"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.03]">
                 <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="lg:w-full w-[95%] object-contain rounded-xl shadow-2xl"
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
+                <span className="absolute right-4 top-4 rounded-full border border-white/10 bg-[#090714]/75 px-3 py-1 text-xs font-medium text-slate-300 backdrop-blur-md">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
               </div>
-              <div className="lg:p-8 p-6">
-                <h3 className="lg:text-3xl font-bold text-white mb-4 text-md">
-                  {selectedProject.title}
+
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">
+                  {project.title}
                 </h3>
-                <p className="text-gray-400 mb-6 lg:text-base text-xs">
-                  {selectedProject.description}
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-400">
+                  {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {selectedProject.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="bg-[#251f38] text-xs font-semibold text-purple-500 rounded-full px-2 py-1"
+
+                <ul
+                  aria-label={`${project.title} technologies`}
+                  className="mt-5 flex flex-wrap gap-2"
+                >
+                  {project.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-300"
                     >
                       {tag}
-                    </span>
+                    </li>
                   ))}
-                </div>
-                <div className="flex gap-4">
-                  <a
-                    href={selectedProject.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-1/2 bg-gray-800 hover:bg-purple-800 text-gray-400 lg:px-6 lg:py-2 px-2 py-1 rounded-xl lg:text-xl text-sm font-semibold text-center"
-                  >
-                    View Code
-                  </a>
-                  <a
-                    href={selectedProject.webapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-1/2 bg-purple-600 hover:bg-purple-800 text-white lg:px-6 lg:py-2 px-2 py-1 rounded-xl lg:text-xl text-sm font-semibold text-center"
-                  >
-                    View Live
-                  </a>
+                </ul>
+
+                <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} code`}
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-[#8245ec]/50 hover:bg-[#8245ec]/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77af5]"
+                    >
+                      <FiGithub aria-hidden="true" className="h-4 w-4" />
+                      View code
+                    </a>
+                  )}
+                  {hasLiveLink && (
+                    <a
+                      href={project.webapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} live`}
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#8245ec] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#6f35d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c5a9ff]"
+                    >
+                      View live
+                      <FiArrowUpRight
+                        aria-hidden="true"
+                        className="h-4 w-4"
+                      />
+                    </a>
+                  )}
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-};
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+);
 
 export default Work;
