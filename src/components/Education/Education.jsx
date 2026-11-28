@@ -1,4 +1,3 @@
-import React from "react";
 import { education } from "../../constants"; // Import the education data
 
 const Education = () => {
@@ -70,7 +69,19 @@ const Education = () => {
                 </div>
               </div>
 
-              <p className="mt-4 text-gray-400 font-bold">Grade: {edu.grade}</p>
+              <p className="mt-4 text-gray-400 font-bold">
+                Grade: {edu.grade}
+                {edu.documentUrl && (
+                  <a
+                    href={edu.documentUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-3 font-semibold text-purple-300 underline underline-offset-4 hover:text-purple-200"
+                  >
+                    {edu.documentLabel}
+                  </a>
+                )}
+              </p>
               <p className="mt-4 text-gray-400">{edu.desc}</p>
             </div>
           </div>

@@ -1,49 +1,57 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const Contact = () => {
   const form = useRef();
-  const [isSent, setIsSent] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
+    if (isSending) return;
 
-    emailjs
-      .sendForm(
-        "service_axbtt7a",  // Replace with your EmailJS Service ID
-        "template_1ziboq3",  // Replace with your EmailJS Template ID
+    if (!form.current) {
+      toast.error("Unable to submit the form. Please try again.", {
+        position: "top-right",
+        autoClose: 3000,
+        theme: "dark",
+      });
+      return;
+    }
+
+    setIsSending(true);
+    try {
+      await emailjs.sendForm(
+        "service_s5vlfkt",
+        "template_yup1pju",
         form.current,
-        "Rz7W9pVF0HdDryNNL"  // Replace with your EmailJS Public Key
-      )
-      .then(
-        () => {
-          setIsSent(true);
-          form.current.reset(); // Reset form fields after sending
-          toast.success("Message sent successfully! ✅", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        },
-        (error) => {
-          console.error("Error sending message:", error);
-          toast.error("Failed to send message. Please try again.", {
-            position: "top-right",
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: "dark",
-          });
-        }
+        "D_M8lcOKPEPMYgoLF"
       );
+      form.current.reset();
+      toast.success("Message sent successfully! ✅", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "dark",
+      });
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast.error("Failed to send message. Please try again.", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "dark",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -59,14 +67,45 @@ const Contact = () => {
         <h2 className="text-4xl font-bold text-white">CONTACT</h2>
         <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
         <p className="text-gray-400 mt-4 text-lg font-semibold">
-          I’d love to hear from you—reach out for any opportunities or questions!
+          I&apos;m always open to internship opportunities, software development roles, collaborations, and interesting projects. Feel free to reach out!
         </p>
+        <div className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-gray-400">
+          <a
+            href="mailto:pankajbaria712@gmail.com"
+            className="transition-colors hover:text-purple-300"
+          >
+            pankajbaria712@gmail.com
+          </a>
+          <a
+            href="tel:+919023928572"
+            className="transition-colors hover:text-purple-300"
+          >
+            +91 9023928572
+          </a>
+          <a
+            href="https://www.linkedin.com/in/pankaj-baria-619253274/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-purple-300"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/pankajbaria712"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-purple-300"
+          >
+            GitHub
+          </a>
+          <span>Lunawada, Gujarat, India</span>
+        </div>
       </div>
 
       {/* Contact Form */}
       <div className="mt-8 w-full max-w-md bg-[#0d081f] p-6 rounded-lg shadow-lg border border-gray-700">
         <h3 className="text-xl font-semibold text-white text-center">
-          Connect With Me <span className="ml-1">🚀</span>
+          Connect With Me 🚀
         </h3>
 
         <form ref={form} onSubmit={sendEmail} className="mt-4 flex flex-col space-y-4">
@@ -102,9 +141,10 @@ const Contact = () => {
           {/* Send Button */}
           <button
             type="submit"
+            disabled={isSending}
             className="w-full bg-gradient-to-r from-purple-600 to-pink-500 py-3 text-white font-semibold rounded-md hover:opacity-90 transition"
           >
-            Send
+            {isSending ? "Sending..." : "Send"}
           </button>
         </form>
       </div>
