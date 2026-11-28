@@ -67,6 +67,34 @@ const Experience = () => {
                 ))}
               </ul>
 
+              {experience.project && (
+                <a
+                  href={experience.project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#8245ec] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#6f35d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-300"
+                >
+                  View Live Project
+                  <span className="text-purple-200">
+                    · {experience.project.name}
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="h-4 w-4"
+                  >
+                    <path
+                      d="M7.5 4.5h8v8m-.5-7.5-8.5 8.5M14 11.5v3A1.5 1.5 0 0 1 12.5 16h-8A1.5 1.5 0 0 1 3 14.5v-8A1.5 1.5 0 0 1 4.5 5h3"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              )}
+
               {experience.certificate && (
                 <a
                   href={experience.certificate}

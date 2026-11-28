@@ -16,8 +16,8 @@ import postmanLogo from './assets/tech_logo/postman.png';
 import vercelLogo from './assets/tech_logo/vercel.png';
 
 // Experience Section Logo's
-import webverseLogo from './assets/company_logo/webverse_logo.png';
-import agcLogo from './assets/company_logo/agc_logo.png';
+import creArtLogo from './assets/company_logo/CreArt.png';
+import brainyBeamLogo from './assets/company_logo/BrainyBeam.png';
 
 // Education Section Logo's
 import glaLogo from './assets/education_logo/gla_logo.png';
@@ -25,15 +25,12 @@ import bsaLogo from './assets/education_logo/bsa_logo.png';
 import vpsLogo from './assets/education_logo/vps_logo.png';
 
 // Project Section Logo's
-import githubdetLogo from './assets/work_logo/github_det.png';
-import csprepLogo from './assets/work_logo/cs_prep.png';
-import movierecLogo from './assets/work_logo/movie_rec.png';
-import taskremLogo from './assets/work_logo/task_rem.png';
-import npmLogo from './assets/work_logo/npm.png';
-import webverLogo from './assets/work_logo/web_dig.png';
-import cmLogo from './assets/work_logo/cm.png';
-import imagesearchLogo from './assets/work_logo/image_search.png';
-import removebgLogo from './assets/work_logo/remove_bg.png';
+import skillTrackerLogo from './assets/work_logo/Skill-Tracker.png';
+import genAiLogo from './assets/work_logo/genai.png';
+import gtuStudentHubLogo from './assets/work_logo/GTUStudentHub.png';
+import localFoodShareLogo from './assets/work_logo/Local-food-share.png';
+import typingMasterLogo from './assets/work_logo/Typing-Master.png';
+import macOsPortfolioLogo from './assets/work_logo/starting-soon.png';
 
 
 export const SkillsInfo = [
@@ -80,41 +77,37 @@ export const SkillsInfo = [
   export const experiences = [
     {
       id: 0,
-      img: webverseLogo,
-      role: "Fullstack Developer",
-      company: "Webverse Digital",
-      date: "April 2024 - Present",
-      desc: "Developed dynamic and scalable web applications using the MERN stack, handling both frontend and backend development. Collaborated with cross-functional teams to build responsive UI, implement RESTful APIs, and optimize application performance in an agile environment.",
+      img: creArtLogo,
+      role: "React.js Intern",
+      company: "CreArt Solutions Pvt. Ltd.",
+      date: "03 July 2026 – 17 July 2026",
+      certificate:
+        "https://drive.google.com/file/d/1Cgc2lyX4eYXnWwq6rJI-LgbNCX48IgNZ/view?usp=drivesdk",
+      project: {
+        name: "StockScope",
+        url: "https://stockscope-nine.vercel.app/",
+      },
+      desc: "Developed React.js components using Hooks and implemented API integration, CRUD operations, and database connectivity using Express.js and MySQL.",
       skills: [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "React JS",
-        "TypeScript",
-        "Node JS",
-        "Tailwind CSS",
-        "MongoDb",
-        "Redux",
-        " Next Js",
+        "React.js",
+        "Hooks",
+        "API Integration",
+        "CRUD",
+        "Express.js",
+        "MySQL",
       ],
     },
     {
       id: 1,
-      img: agcLogo,
-      role: "Fullstack Engineer",
-      company: "Agumentik Group of Companies",
-      date: "July 2023 - March 2024",
-      certificate:
-        "https://drive.google.com/file/d/1Cgc2lyX4eYXnWwq6rJI-LgbNCX48IgNZ/view?usp=drivesdk",
-      desc: "Contributed to innovative projects as a Fullstack Engineer, leading both frontend and backend development using technologies such as HTML, CSS, JavaScript, PHP, SQL, Bootstrap, and ReactJS. Worked closely with the team to deliver responsive, high-performance web applications and improve user experience through seamless integration of various technologies.",
+      img: brainyBeamLogo,
+      role: "Web Development Intern",
+      company: "BrainyBeam Technologies Pvt. Ltd.",
+      date: "September 2022 – October 2022",
+      desc: "Worked on responsive web interfaces using HTML, CSS, and JavaScript. Collaborated in a small team and learned professional development workflow.",
       skills: [
-        "ReactJS",
-        "Redux",
-        "JavaScript",
-        "Tailwind CSS",
         "HTML",
         "CSS",
-        "SQL",
+        "JavaScript",
       ],
     },
   ];
@@ -161,92 +154,108 @@ export const SkillsInfo = [
   export const projects = [
     {
       id: 0,
-      title: "GitHub Profile Detective",
+      title: "Skill Tracker & Personalized Roadmap Generator",
       description:
-        "A powerful and user-friendly React.js application designed to uncover and showcase detailed GitHub profile information. Simply enter a GitHub username, and the app fetches comprehensive data, including profile stats, repositories, followers, and contributions. The intuitive interface ensures a seamless experience, making it a must-visit tool for developers and recruiters.",
-      image: githubdetLogo,
-      tags: ["HTML", "CSS", "JavaScript", "React JS", "API"],
-      github: "https://github.com/codingmastr/GitHub-Profile-Search-App-Using-React-JS",
-      webapp: "https://githubprofiledetective.netlify.app/",
+        "A full-stack application for tracking skills, monitoring progress and generating personalized learning roadmaps.",
+      image: skillTrackerLogo,
+      tags: [
+        "React 19",
+        "Vite",
+        "Tailwind CSS",
+        "React Router",
+        "Axios",
+        "Node.js",
+        "Express.js",
+        "Firebase",
+        "JWT",
+      ],
+      github:
+        "https://github.com/pankajbaria712/Skill-Tracker-and-Personalized-Roadmap-Generator",
+      webapp: "https://skill-tracker-and-personalized-road.vercel.app/",
     },
     {
       id: 1,
-      title: "CS Prep",
+      title: "GenAI Job Prep",
       description:
-        "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
-      image: csprepLogo,
-      tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
-      github: "https://github.com/codingmastr/CSPrep",
-      webapp: "https://csprep.netlify.app/",
+        "An AI-powered job preparation platform featuring resume and job description analysis, skill-gap detection, and AI-generated interview preparation.",
+      image: genAiLogo,
+      tags: [
+        "React",
+        "Vite",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Gemini AI",
+        "JWT",
+      ],
+      github: "https://github.com/pankajbaria712/genai-job-prep",
+      webapp: "https://genai-job-prep-delta.vercel.app/",
     },
     {
       id: 2,
-      title: "Movie Recommendation App",
+      title: "GTU Student Hub",
       description:
-        "A React-based web application that provides movie recommendations based on different criteria, such as genres, user preferences, and popular trends. The intuitive design and smooth experience make it a go-to app for movie enthusiasts.",
-      image: movierecLogo,
-      tags: ["React JS", "API", "HTML", "CSS", "JavaScript"],
-      github: "https://github.com/codingmastr/Movie-Recommendation-App",
-      webapp: "https://movie-recommendation-app-jet.vercel.app/",
+        "An educational platform for GTU students providing semester-wise study materials, notes, previous-year question papers, and MCQ practice.",
+      image: gtuStudentHubLogo,
+      tags: [
+        "Next.js 14",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "Razorpay",
+      ],
+      github: "https://github.com/pankajbaria712/student-platform",
+      webapp: "https://gtustudenthub.vercel.app/",
     },
     {
       id: 3,
-      title: "Email Validator NPM Package",
+      title: "Local Food Share",
       description:
-        "An efficient and customizable NPM package for validating email addresses. Built using React.js and Node.js, it provides robust validation features to help developers ensure that email inputs meet required formats and standards.",
-      image: npmLogo,
-      tags: ["React JS", "Node.js", "NPM", "Validation"],
-      github: "https://github.com/codingmastr/cmtk-email-validator",
-      webapp: "https://www.npmjs.com/package/cmtk-email-validator",
+        "A food-sharing platform connecting food donors, NGOs, and volunteers to distribute surplus food to people in need.",
+      image: localFoodShareLogo,
+      tags: [
+        "React.js",
+        "Tailwind CSS",
+        "Axios",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "JWT",
+      ],
+      github: "https://github.com/pankajbaria712/local-food-platform",
+      webapp: "https://local-food-platform.vercel.app/",
     },
     {
       id: 4,
-      title: "Task Reminder Chrome Extension Tool",
+      title: "Learn & Practice Typing",
       description:
-        "A productivity-boosting Chrome extension designed to help users manage and remember their daily tasks. Built using JavaScript, it offers a simple interface with reminders and task notifications to keep users on track.",
-      image: taskremLogo,
-      tags: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
-      github: "https://github.com/codingmastr/Task-Reminder-Tool",
-      webapp: "chrome://extensions/?id=kngheeibjnnidhfoomkpnbeghackheci",
+        "An interactive typing platform featuring practice, WPM and accuracy tracking, user dashboards, and global leaderboards.",
+      image: typingMasterLogo,
+      tags: [
+        "Next.js 15",
+        "TypeScript",
+        "MongoDB",
+        "Mongoose",
+        "Auth.js",
+        "Tailwind CSS",
+        "SCSS",
+        "Zod",
+      ],
+      github:
+        "https://github.com/pankajbaria712/Learn-and-Practice-Typing-Platform",
+      webapp:
+        "https://learn-and-practice-typing-platform-seven.vercel.app/",
     },
     {
       id: 5,
-      title: "Webverse Digital",
+      title: "macOS Portfolio",
       description:
-        "The official website for Webverse Digital, a creative digital marketing agency. Built using HTML, CSS, and JavaScript, it features visually appealing animations and a clean design to showcase the agency's services.",
-      image: webverLogo,
-      tags: ["HTML", "CSS", "JavaScript", "Framer Motion"],
-      github: "https://github.com/codingmastr/Webverse-Digital",
-      webapp: "https://webversedigital.com/",
-    },
-    {
-      id: 6,
-      title: "Coding Master",
-      description:
-        "An ed-tech platform where users can access tech and coding-related blogs, notes, interview questions, e-books, and premium content with payment integration. Built with full-stack technologies for a seamless learning experience.",
-      image: cmLogo,
-      tags: ["React JS", "Node.js", "MongoDB", "Express", "Payment Integration"],
-      github: "https://codingmasterweb.in/",
-      webapp: "https://codingmasterweb.in/",
-    },
-    {
-      id: 7,
-      title: "Image Search App",
-      description:
-        "A React.js-based image search application that allows users to search and download high-quality images from the web. Built using external APIs to ensure a vast library of results for various queries.",
-      image: imagesearchLogo,
-      tags: ["React JS", "API", "Search Feature", "CSS", "Javascript"],
-      github: "https://github.com/codingmastr/Image-Search-App",
-      webapp: "https://imagsearch.netlify.app/",
-    },
-    {
-      id: 8,
-      title: "Image Background Remover",
-      description:
-        "An efficient background removal app built with React.js and API integration. Users can upload any image, remove the background, and download the transparent version for further use.",
-      image: removebgLogo,
-      tags: ["React JS", "API", "Image Processing", "HTML", "CSS", "Javascript"],
-      github: "https://github.com/codingmastr/Image-Background-Remover",
-      webapp: "https://removeyourbg.netlify.app/",
+        "An interactive macOS-inspired personal portfolio showcasing my skills, projects, and professional journey.",
+      image: macOsPortfolioLogo,
+      tags: ["React", "Vite", "JavaScript"],
+      github: "https://github.com/pankajbaria712/macos-portfolio",
+      status: "In Progress",
     },
   ];  

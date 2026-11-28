@@ -33,13 +33,18 @@ const Work = () => (
               key={project.id}
               className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b0919]/80 shadow-[0_16px_45px_rgba(0,0,0,0.2)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-[#8245ec]/50 hover:shadow-[0_20px_55px_rgba(130,69,236,0.14)]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.03]">
+              <div className="relative aspect-[2/1] overflow-hidden bg-[#070611]">
                 <img
                   src={project.image}
                   alt={`${project.title} preview`}
                   loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-contain"
                 />
+                {project.status && (
+                  <span className="absolute left-4 top-4 rounded-full border border-[#a77af5]/35 bg-[#160d2b]/90 px-3 py-1 text-xs font-semibold text-[#d8c5ff] backdrop-blur-md">
+                    {project.status}
+                  </span>
+                )}
                 <span className="absolute right-4 top-4 rounded-full border border-white/10 bg-[#090714]/75 px-3 py-1 text-xs font-medium text-slate-300 backdrop-blur-md">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -77,7 +82,7 @@ const Work = () => (
                       className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-[#8245ec]/50 hover:bg-[#8245ec]/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a77af5]"
                     >
                       <FiGithub aria-hidden="true" className="h-4 w-4" />
-                      View code
+                      GitHub
                     </a>
                   )}
                   {hasLiveLink && (
@@ -88,7 +93,7 @@ const Work = () => (
                       aria-label={`View ${project.title} live`}
                       className="inline-flex min-h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#8245ec] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#6f35d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c5a9ff]"
                     >
-                      View live
+                      Live demo
                       <FiArrowUpRight
                         aria-hidden="true"
                         className="h-4 w-4"
