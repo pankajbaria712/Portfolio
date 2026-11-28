@@ -36,9 +36,9 @@ const About = () => {
             <ReactTypingEffect
               text={[
                 'Fullstack Developer',
+                'AI Enthusiast',
                 'React Developer',
-                'UI/UX Designer',
-                'Problem Solver',
+                'AI-Enabled Software Dev...',
               ]}
               speed={100}
               eraseSpeed={50}
@@ -51,11 +51,7 @@ const About = () => {
           </h2>
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg lg:mx-0">
-            I am a full-stack developer with over 2 years of experience in
-            building scalable web applications. Skilled in both front-end and
-            back-end development, I specialize in the MERN stack and other
-            modern technologies to create seamless user experiences and
-            efficient solutions.
+           I'm a Computer Engineering student passionate about building modern web applications and AI-powered solutions. I enjoy turning ideas into practical products using modern web technologies, Python, and AI tools. I'm continuously learning, building real-world projects, and growing as a software developer.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
@@ -68,7 +64,7 @@ const About = () => {
               <FiArrowDown className="transition-transform duration-300 group-hover:translate-y-1" />
             </button>
             <a
-              href="https://drive.google.com/file/d/1_pLl2wjYVCU-wnqXIhjhYr0YC0SJXvwv/view?usp=sharing"
+              href="https://drive.google.com/file/d/1sFTPtQdsKRQjK_hRbRykw18j2ht6wEA7/view?usp=drivesdk"
               target="_blank"
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#8245ec]/70 hover:bg-[#8245ec]/10 sm:w-auto"
@@ -81,15 +77,15 @@ const About = () => {
           <div className="mt-10 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-6">
             <div>
               <strong className="block text-xl text-white sm:text-2xl">2+</strong>
-              <span className="mt-1 block text-xs text-slate-500 sm:text-sm">Years experience</span>
+              <span className="mt-1 block text-xs text-slate-500 sm:text-sm">Live Project</span>
             </div>
             <div>
-              <strong className="block text-xl text-white sm:text-2xl">MERN</strong>
-              <span className="mt-1 block text-xs text-slate-500 sm:text-sm">Core stack</span>
+              <strong className="block text-xl text-white sm:text-2xl">AI + Web</strong>
+              <span className="mt-1 block text-xs text-slate-500 sm:text-sm">Development Focus</span>
             </div>
             <div>
-              <strong className="block text-xl text-white sm:text-2xl">Full</strong>
-              <span className="mt-1 block text-xs text-slate-500 sm:text-sm">Stack development</span>
+              <strong className="block text-xl text-white sm:text-2xl">Python</strong>
+              <span className="mt-1 block text-xs text-slate-500 sm:text-sm">Learning & Building</span>
             </div>
           </div>
         </div>
