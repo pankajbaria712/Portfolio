@@ -1,11 +1,11 @@
-import { FiCode, FiLayers, FiServer, FiTerminal } from "react-icons/fi";
+import { FiCloud, FiCode, FiLayers, FiServer, FiTerminal } from "react-icons/fi";
 import { SkillsInfo } from "../../constants";
 
 const categoryIcons = {
   Frontend: FiLayers,
-  Backend: FiServer,
-  Languages: FiCode,
-  Tools: FiTerminal,
+  "Backend & Database": FiServer,
+  "Programming Languages": FiCode,
+  "Tools & AI": FiTerminal,
 };
 
 const Skills = () => (
@@ -25,8 +25,8 @@ const Skills = () => (
           Skills &amp; <span className="text-[#a77af5]">Expertise</span>
         </h2>
         <p className="mt-4 text-sm leading-7 text-slate-400 sm:text-base">
-          Technologies and tools I use to turn ideas into reliable, polished
-          digital experiences.
+          Technologies and tools I use to build modern web applications and
+          explore AI-powered solutions.
         </p>
       </header>
 
@@ -67,13 +67,20 @@ const Skills = () => (
                     className="flex min-h-12 min-w-0 items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.025] px-2.5 py-2 transition duration-200 hover:border-[#8245ec]/40 hover:bg-[#8245ec]/[0.08] sm:gap-2.5 sm:px-3"
                   >
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06]">
-                      <img
-                        src={skill.logo}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="h-5 w-5 object-contain sm:h-6 sm:w-6"
-                      />
+                      {skill.logo ? (
+                        <img
+                          src={skill.logo}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="h-5 w-5 object-contain sm:h-6 sm:w-6"
+                        />
+                      ) : (
+                        <FiCloud
+                          aria-hidden="true"
+                          className="h-5 w-5 text-slate-300 sm:h-6 sm:w-6"
+                        />
+                      )}
                     </span>
                     <span className="truncate text-xs font-medium text-slate-300 sm:text-sm">
                       {skill.name}
