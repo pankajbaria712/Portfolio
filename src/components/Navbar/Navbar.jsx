@@ -81,7 +81,7 @@ const Navbar = () => {
           className={`${pillStyle} hidden md:flex items-center space-x-4 px-5 py-2.5`}
         >
           <a
-            href="https://github.com/codingmastr"
+            href="https://github.com/pankajbaria712"
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-200 hover:text-[#8245ec] transition-colors duration-200"
@@ -89,7 +89,7 @@ const Navbar = () => {
             <FaGithub size={22} />
           </a>
           <a
-            href="https://www.linkedin.com/in/tarun-kaushik-553b441a4"
+            href="https://www.linkedin.com/in/pankaj-baria-619253274/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-200 hover:text-[#8245ec] transition-colors duration-200"
@@ -132,7 +132,7 @@ const Navbar = () => {
             ))}
             <div className="flex space-x-5 pt-2 border-t border-white/15 w-1/2 justify-center">
               <a
-                href="https://github.com/codingmastr"
+                href="https://github.com/pankajbaria712"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-200 hover:text-[#8245ec]"
@@ -140,7 +140,7 @@ const Navbar = () => {
                 <FaGithub size={22} />
               </a>
               <a
-                href="https://www.linkedin.com/in/tarun-kaushik-553b441a4"
+                href="https://www.linkedin.com/in/pankaj-baria-619253274/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-200 hover:text-[#8245ec]"

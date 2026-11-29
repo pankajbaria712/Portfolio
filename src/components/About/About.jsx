@@ -64,7 +64,7 @@ const About = () => {
               <FiArrowDown className="transition-transform duration-300 group-hover:translate-y-1" />
             </button>
             <a
-              href="https://drive.google.com/file/d/1sFTPtQdsKRQjK_hRbRykw18j2ht6wEA7/view?usp=drivesdk"
+              href="https://drive.google.com/file/d/1PDOVvq_d_7U9RqmWiLYRK4OxyQDTXcWv/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-[#8245ec]/70 hover:bg-[#8245ec]/10 sm:w-auto"
